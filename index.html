@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PSPA Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- PDF libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- JS -->
+    <script src="/static/script.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>PSPA Dashboard</h2>
+
+    <!-- =========================
+         🔷 TOP STATS (CLICKABLE)
+    ========================== -->
+    <div class="stats">
+
+        <div class="card" onclick="loadByType('division')">
+            <h3 id="divisionCount">0</h3>
+            <p>Divisions</p>
+        </div>
+
+        <div class="card" onclick="loadByType('district')">
+            <h3 id="districtCount">0</h3>
+            <p>Districts</p>
+        </div>
+
+        <div class="card" onclick="loadByType('tehsil')">
+            <h3 id="tehsilCount">0</h3>
+            <p>Tehsils</p>
+        </div>
+
+        <div class="card" onclick="loadByType('na')">
+            <h3 id="naCount">0</h3>
+            <p>NA</p>
+        </div>
+
+        <div class="card" onclick="loadByType('pp')">
+            <h3 id="ppCount">0</h3>
+            <p>PP</p>
+        </div>
+
+    </div>
+
+    <!-- =========================
+         🔷 FILTER DROPDOWNS
+    ========================== -->
+    <div class="filters">
+
+        <select id="division" onchange="loadDistrict()">
+            <option value="">Select Division</option>
+            {% for d in divisions %}
+            <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="district" onchange="loadTehsil()">
+            <option value="">Select District</option>
+            {% for d in districts %}
+            <option value="{{d}}">{{d}}</option>
+            {% endfor %}
+        </select>
+
+        <select id="tehsil" onchange="loadNA()">
+            <option value="">Select Tehsil</option>
+        </select>
+
+        <select id="na" onchange="loadPP()">
+            <option value="">Select NA</option>
+        </select>
+
+        <select id="pp" onchange="loadBoundary()">
+            <option value="">Select PP</option>
+        </select>
+
+    </div>
+
+    <!-- =========================
+         🔷 RESULT LIST
+    ========================== -->
+   <!-- =========================
+     🔷 RESULT TABLE
+========================== -->
+
+<div class="table-container">
+
+    <table class="data-table">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>District</th>
+                <th>Tehsil</th>
+                <th>NA</th>
+                <th>PP</th>
+                <th>Plant Type</th>
+                <th>Category</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+            </tr>
+        </thead>
+
+        <tbody id="boundary">
+            <tr>
+                <td colspan="9">
+                    Please select a District
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+    <!-- =========================
+         🔷 MAP SECTION
+    ========================== -->
+    <div id="map"></div>
+
+    <!-- =========================
+         🔷 ACTION BUTTONS
+    ========================== -->
+    <div class="buttons">
+
+        <button onclick="downloadListPDF()">📄 Download List PDF</button>
+        <button onclick="printMap()">🖨️ Print Map</button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
